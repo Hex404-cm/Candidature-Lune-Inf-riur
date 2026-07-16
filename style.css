@@ -1,0 +1,864 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI", Arial, sans-serif;
+}
+
+
+body{
+
+    background:#050505;
+    color:white;
+    min-height:100vh;
+    overflow-x:hidden;
+
+}
+
+
+
+/* =========================
+        FOND PERSONNAGE
+========================= */
+
+
+.character-bg{
+
+    position:fixed;
+
+    inset:0;
+
+    background-size:cover;
+
+    background-position:center;
+
+    background-repeat:no-repeat;
+
+    z-index:-5;
+
+    animation:zoomBg 25s infinite alternate;
+
+}
+
+
+
+
+/* ACCUEIL */
+
+
+body.home .character-bg{
+
+    background-image:url("assets/kokushibo.png");
+
+}
+
+
+
+/* PAGES */
+
+
+body.tanjiro .character-bg{
+
+    background-image:url("assets/tanjiro.png");
+
+}
+
+
+
+body.akaza .character-bg{
+
+    background-image:url("assets/akaza.png");
+
+}
+
+
+
+body.muzan .character-bg{
+
+    background-image:url("assets/muzan.png");
+
+}
+
+
+
+body.doma .character-bg{
+
+    background-image:url("assets/doma.png");
+
+}
+
+
+
+body.hantengu .character-bg{
+
+    background-image:url("assets/hantengu.png");
+
+}
+
+
+
+
+
+
+
+@keyframes zoomBg{
+
+
+from{
+
+transform:scale(1);
+
+}
+
+
+to{
+
+transform:scale(1.08);
+
+}
+
+
+}
+
+
+
+
+
+
+
+/* =========================
+        ASSOMBRISSEMENT
+========================= */
+
+
+.dark-overlay{
+
+
+position:fixed;
+
+inset:0;
+
+
+background:
+
+linear-gradient(
+
+90deg,
+
+rgba(0,0,0,.95),
+
+rgba(0,0,0,.55),
+
+rgba(0,0,0,.95)
+
+);
+
+
+z-index:-4;
+
+
+}
+
+
+
+
+
+
+
+
+/* =========================
+             FUMEE
+========================= */
+
+
+.fog{
+
+
+position:fixed;
+
+inset:-40%;
+
+
+background:
+
+radial-gradient(
+
+circle,
+
+rgba(255,255,255,.08),
+
+transparent 60%
+
+);
+
+
+filter:blur(90px);
+
+
+animation:fogMove 20s infinite alternate;
+
+
+z-index:-3;
+
+
+}
+
+
+
+@keyframes fogMove{
+
+
+from{
+
+transform:translateX(-10%);
+
+}
+
+
+to{
+
+transform:translateX(10%);
+
+}
+
+
+}
+
+
+
+
+
+
+
+
+/* =========================
+        PARTICULES
+========================= */
+
+
+.particles span{
+
+
+position:absolute;
+
+bottom:-20px;
+
+
+background:#ddd;
+
+
+border-radius:50%;
+
+
+opacity:.5;
+
+
+animation:fall linear infinite;
+
+
+}
+
+
+
+@keyframes fall{
+
+
+from{
+
+transform:translateY(0);
+
+}
+
+
+to{
+
+transform:translateY(-120vh);
+
+}
+
+
+}
+
+
+
+
+
+
+
+/* =========================
+             LOGO
+========================= */
+
+
+.sda-logo{
+
+
+position:fixed;
+
+
+top:25px;
+
+
+left:25px;
+
+
+z-index:20;
+
+
+}
+
+
+
+.sda-logo img{
+
+
+width:75px;
+
+
+filter:drop-shadow(0 0 20px black);
+
+
+}
+
+
+
+
+
+
+
+
+/* =========================
+             HEADER
+========================= */
+
+
+.page-header{
+
+
+text-align:center;
+
+
+padding-top:120px;
+
+
+}
+
+
+
+.page-header h1{
+
+
+font-size:55px;
+
+
+letter-spacing:10px;
+
+
+}
+
+
+
+.page-header p{
+
+
+margin-top:15px;
+
+
+color:#aaa;
+
+
+}
+
+
+
+
+
+
+
+
+
+/* =========================
+             HERO
+========================= */
+
+
+.hero{
+
+
+height:100vh;
+
+
+display:flex;
+
+
+align-items:center;
+
+
+justify-content:center;
+
+
+}
+
+
+
+
+.hero-content{
+
+
+text-align:center;
+
+
+animation:appear 1.5s;
+
+
+}
+
+
+
+.small-title{
+
+
+letter-spacing:12px;
+
+
+color:#aaa;
+
+
+}
+
+
+
+.hero h1{
+
+
+font-size:100px;
+
+
+letter-spacing:25px;
+
+
+}
+
+
+
+.hero h2{
+
+
+font-size:35px;
+
+
+font-weight:400;
+
+
+color:#ddd;
+
+
+}
+
+
+
+.quote{
+
+
+margin-top:30px;
+
+
+font-size:20px;
+
+
+color:#ccc;
+
+
+line-height:1.7;
+
+
+}
+
+
+
+
+
+
+
+
+/* =========================
+             BOUTONS
+========================= */
+
+
+button{
+
+
+padding:15px 40px;
+
+
+background:rgba(255,255,255,.08);
+
+
+border:1px solid rgba(255,255,255,.35);
+
+
+color:white;
+
+
+cursor:pointer;
+
+
+transition:.4s;
+
+
+backdrop-filter:blur(10px);
+
+
+}
+
+
+
+button:hover{
+
+
+background:white;
+
+
+color:black;
+
+
+transform:scale(1.05);
+
+
+}
+
+
+
+
+
+
+
+
+
+/* =========================
+             MENU
+========================= */
+
+
+.menu{
+
+
+width:75%;
+
+
+margin:80px auto;
+
+
+display:flex;
+
+
+flex-direction:column;
+
+
+gap:25px;
+
+
+}
+
+
+
+.menu a{
+
+
+text-decoration:none;
+
+
+color:white;
+
+
+}
+
+
+
+.menu-card{
+
+
+padding:35px;
+
+
+background:rgba(0,0,0,.65);
+
+
+border:1px solid rgba(255,255,255,.15);
+
+
+backdrop-filter:blur(12px);
+
+
+transition:.5s;
+
+
+}
+
+
+
+.menu-card:hover{
+
+
+transform:translateX(25px);
+
+
+border-color:white;
+
+
+}
+
+
+
+
+
+
+
+
+/* =========================
+             TEXTE
+========================= */
+
+
+.page{
+
+
+width:75%;
+
+
+margin:70px auto;
+
+
+}
+
+
+
+.choice{
+
+
+background:rgba(0,0,0,.70);
+
+
+padding:45px;
+
+
+border:1px solid rgba(255,255,255,.15);
+
+
+backdrop-filter:blur(15px);
+
+
+line-height:1.8;
+
+
+animation:appear 1s;
+
+
+}
+
+
+
+.choice h2{
+
+
+margin-bottom:25px;
+
+
+font-size:30px;
+
+
+}
+
+
+
+.typing{
+
+
+white-space:pre-line;
+
+
+}
+
+
+
+
+
+
+
+
+
+/* =========================
+          NAVIGATION
+========================= */
+
+
+.navigation{
+
+
+display:flex;
+
+
+justify-content:center;
+
+
+gap:30px;
+
+
+margin-top:50px;
+
+
+}
+
+
+
+.navigation a{
+
+
+text-decoration:none;
+
+
+}
+
+
+
+
+
+
+
+
+
+/* =========================
+          MUSIQUE
+========================= */
+
+
+.music-player{
+
+
+position:fixed;
+
+
+bottom:25px;
+
+
+right:25px;
+
+
+background:rgba(0,0,0,.75);
+
+
+border:1px solid rgba(255,255,255,.25);
+
+
+padding:12px 20px;
+
+
+border-radius:25px;
+
+
+display:flex;
+
+
+align-items:center;
+
+
+gap:15px;
+
+
+z-index:50;
+
+
+backdrop-filter:blur(10px);
+
+
+}
+
+
+
+.music-player button{
+
+
+background:none;
+
+
+border:none;
+
+
+padding:0;
+
+
+}
+
+
+
+
+
+
+
+
+
+/* =========================
+          ANIMATIONS
+========================= */
+
+
+@keyframes appear{
+
+
+from{
+
+opacity:0;
+
+transform:translateY(40px);
+
+}
+
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+
+}
+
+
+
+
+
+
+
+@media(max-width:800px){
+
+
+.hero h1{
+
+font-size:55px;
+
+letter-spacing:10px;
+
+}
+
+
+
+.page,
+.menu{
+
+width:90%;
+
+}
+
+
+
+.page-header h1{
+
+font-size:35px;
+
+}
+
+
+}
